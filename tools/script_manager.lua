@@ -787,6 +787,7 @@ local function scan_scripts(script_dir)
       end
     end
   end
+  output:close()
 
   restore_log_level(old_log_level)
   return script_count
@@ -892,6 +893,7 @@ local function scan_repositories()
       end
     end
   end
+  output:close()
 
   update_script_update_choices()
 
