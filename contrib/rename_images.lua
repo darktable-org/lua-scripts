@@ -20,14 +20,11 @@
 --[[
     rename - rename an image file or files
 
-    This shortcut resets the GPS information to that contained within
-    the image file.  If no GPS info is in the image file, the GPS data
-    is cleared.
-
     USAGE
     * require this script from your luarc file or start it from script_manager
     * select an image or images
     * enter a renaming pattern
+    * preview renaming pattern using the preview button
     * click the button to rename the files
 
     BUGS, COMMENTS, SUGGESTIONS
@@ -35,9 +32,8 @@
 
     CHANGES
 
-    TODO 
+    TODO
     * Add pattern builder
-    * Add new name preview
 ]]
 
 local dt = require "darktable"
@@ -96,6 +92,15 @@ local function stop_job(job)
   job.valid = false
 end
 
+-- runs variable substitution for one image and returns the result,
+-- or -1 if the substitution failed (see ds.substitute_list)
+local function substitute_pattern(image, sequence, pattern)
+  ds.build_substitute_list(image, sequence, pattern, USER, PICTURES, HOME, DESKTOP)
+  local new_name = ds.substitute_list(pattern)
+  ds.clear_substitute_list()
+  return new_name
+end
+
 local function install_module()
   if not rename.module_installed then
     dt.register_lib(
@@ -107,6 +112,8 @@ local function install_module()
       dt.new_widget("box"){
         orientation = "vertical",
         rename.widgets.pattern,
+        rename.widgets.preview_button,
+        rename.widgets.preview_label,
         rename.widgets.button,
       },
       nil,
@@ -141,8 +148,7 @@ local function do_rename(images)
       for i, image in ipairs(images) do
         if job.valid then
           job.percent = i / #images
-          ds.build_substitute_list(image, i, pattern, USER, PICTURES, HOME, DESKTOP)
-          local new_name = ds.substitute_list(pattern)
+          local new_name = substitute_pattern(image, i, pattern)
           if new_name == -1 then
             dt.print(_("unable to do variable substitution, exiting..."))
             stop_job(job)
@@ -154,7 +160,6 @@ local function do_rename(images)
             dt.print("no extension supplied, using " .. extension)
             new_name = new_name .. "." .. extension
           end
-          ds.clear_substitute_list()
           local args = {}
           local path = string.sub(df.get_path(new_name), 1, -2)
           if string.len(path) == 0 then
@@ -191,6 +196,30 @@ local function do_rename(images)
   end
 end
 
+local function do_preview(images)
+  if #images > 0 then
+    local image = images[1]
+    local pattern = rename.widgets.pattern.text
+    if string.len(pattern) > 0 then
+      local new_name = substitute_pattern(image, 1, pattern)
+      if new_name == -1 then
+        rename.widgets.preview_label.label = _("unable to do variable substitution")
+      else
+        -- if no filetype, use the original image's
+        local extension = df.get_filetype(image.filename)
+        if df.get_filetype(new_name) ~= extension then
+          new_name = new_name .. "." .. extension
+        end
+        rename.widgets.preview_label.label = df.get_filename(new_name)
+      end
+    else -- pattern length
+      rename.widgets.preview_label.label = _("please enter the new name or pattern")
+    end
+  else -- image count
+    rename.widgets.preview_label.label = _("please select an image first")
+  end
+end
+
 
 -- - - - - - - - - - - - - - - - - - - - - - - -
 -- W I D G E T S
@@ -210,6 +239,18 @@ local pattern_pref = dt.preferences.read(MODULE_NAME, "pattern", "string")
 if pattern_pref then
   rename.widgets.pattern.text = pattern_pref
 end
+
+rename.widgets.preview_button = dt.new_widget("button"){
+  label = _("preview filename"),
+  clicked_callback = function(this)
+    do_preview(dt.gui.action_images)
+  end
+}
+
+rename.widgets.preview_label = dt.new_widget("label"){
+  label = "",
+  selectable = true,
+}
 
 rename.widgets.button = dt.new_widget("button"){
   label = _("rename"),
