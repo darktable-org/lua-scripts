@@ -148,6 +148,12 @@ local function do_rename(images)
             stop_job(job)
             return
           end
+          -- if no filetype, use the original image's
+          local extension = df.get_filetype(image.filename)
+          if df.get_filetype(new_name) ~= extension then
+            dt.print("no extension supplied, using " .. extension)
+            new_name = new_name .. "." .. extension
+          end
           ds.clear_substitute_list()
           local args = {}
           local path = string.sub(df.get_path(new_name), 1, -2)
