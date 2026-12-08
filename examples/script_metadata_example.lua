@@ -208,6 +208,11 @@ end
 -- M A I N  P R O G R A M
 -- - - - - - - - - - - - - - - - - - - - - - - - 
 
+if #dt.database < 1 then
+  log.msg(log.screen, "ERROR: please load some images in darktable then restart script")
+  error("no images present")
+end 
+
 dt.metadata.register(MODULE, KEY)
 
 -- - - - - - - - - - - - - - - - - - - - - - - - 
