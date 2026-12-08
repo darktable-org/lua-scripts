@@ -149,8 +149,8 @@ local function do_rename(images)
             return
           end
           -- if no filetype, use the original image's
-          local extension = string.lower(df.get_filetype(image.filename))
-          if string.lower(df.get_filetype(new_name)) ~= extension then
+          local extension = df.get_filetype(image.filename)
+          if string.lower(df.get_filetype(new_name)) ~= string.lower(extension) then
             dt.print("no extension supplied, using " .. extension)
             new_name = new_name .. "." .. extension
           end
