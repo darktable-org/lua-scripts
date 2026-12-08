@@ -165,29 +165,6 @@ local function reset_log_level()
   namespace.log_level = DEFAULT_LOG_LEVEL
 end
 
-local function pref_read(name, pref_type)
-  local old_log_level = set_log_level(namespace.log_level)
-
-  log.msg(log.debug, "name is " .. name .. " and type is " .. pref_type)
-
-  local val = dt.preferences.read(MODULE, name, pref_type)
-
-  log.msg(log.debug, "read value " .. tostring(val))
-
-  restore_log_level(old_log_level)
-  return val
-end
-
-local function pref_write(name, pref_type, value)
-  local old_log_level = set_log_level(namespace.log_level)
-
-  log.msg(log.debug, "writing value " .. tostring(value) .. " for name " .. name)
-
-  dt.preferences.write(MODULE, name, pref_type, value)
-
-  restore_log_level(old_log_level)
-end
-
 local function install_module()
   if not namespace.module_installed then
     dt.register_lib(
