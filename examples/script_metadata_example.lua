@@ -33,6 +33,9 @@
     USAGE
     
     * enable the script
+    * select an image
+    * enter metadata
+    * press the save button to apply the metadata to the image
 
     BUGS, COMMENTS, SUGGESTIONS
 
