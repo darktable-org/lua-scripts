@@ -113,6 +113,7 @@ local toggle_group_view = {}
 -- - - - - - - - - - - - - - - - - - - - - - - - 
 
 local group_active = false
+local toolbox_grouping_active = false
 local filmroll = ""
 local collection_rules = {}
 local hover_active = true
@@ -205,10 +206,19 @@ local function show_group(image)
 
   -- dt.gui.libs.collect.filter returns the previous rule set when you install another
   collection_rules = dt.gui.libs.collect.filter(collection_rules)
+
+  if dt.gui.libs.global_toolbox.grouping then
+    toolbox_grouping_active = true
+    dt.gui.libs.global_toolbox.grouping = false -- display all the images in the group
+  end
 end
 
 local function reset(image)
   dt.gui.libs.collect.filter(collection_rules)
+  if toolbox_grouping_active then
+    dt.gui.libs.global_toolbox.grouping = true
+    toolbox_grouping_active = false
+  end
   if image then
     dt.gui.views.lighttable.set_image_visible(image)
   else
