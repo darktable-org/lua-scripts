@@ -109,6 +109,7 @@ local function group_images(interval)
   images_by_time = {}
   if dt.gui.libs.global_toolbox.grouping then
     dt.gui.libs.global_toolbox.grouping = false
+    dt.control.sleep(50)
     dt.gui.libs.global_toolbox.grouping = true
   end
 end
