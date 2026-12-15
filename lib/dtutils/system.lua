@@ -26,7 +26,7 @@ dtutils_system.libdoc = {
 
     You should have received a copy of the GNU General Public License
     along with this program.  If not, see <http://www.gnu.org/licenses/>.]],
-  Copyright = [[Copyright (c) 2018 Bill Ferguson <wpferguson@gmail.com>]],
+  Copyright = "Copyright (c) 2018 Bill Ferguson <wpferguson@gmail.com>",
   functions = {}
 }
 

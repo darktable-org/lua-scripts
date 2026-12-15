@@ -1,4 +1,11 @@
 --[[
+   transfer_hierarchy - move or copy images between directory trees
+
+   Copyright (C) 2020 August Schwerdfeger (august@schwerdfeger.name)
+
+   License: LGPLv2+
+]]
+--[[
   TRANSFER HIERARCHY
   Allows the moving or copying of images from one directory
   tree to another, while preserving the existing hierarchy.

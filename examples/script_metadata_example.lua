@@ -2,7 +2,8 @@
 
     script_metadata_example.lua - demonstrate per script metadata
 
-    Copyright (C) 2026 Martinus <martinus-523>, Bill Ferguson <wpferguson@gmail.com>.
+    Copyright (C) 2026 Martinus <martinus-523>
+    Copyright (C) 2026 Bill Ferguson <wpferguson@gmail.com>.
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by

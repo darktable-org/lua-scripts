@@ -1,6 +1,7 @@
 --[[
   Copyright (c) 2016 Sebastian Witt <se.witt@gmx.net>
   Copyright (c) 2018 Bill Ferguson <wpferguson@gmail.com>
+  License: GPLv2
 ]]
 --[[
 Rename tags

@@ -1,6 +1,8 @@
 --[[
   Richardson-Lucy output sharpening for darktable using GMic
 
+  Copyright (C) 2020 Marco Carrarini <marco.carrarini@gmail.com>
+
   darktable is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
   the Free Software Foundation, either version 3 of the License, or
@@ -14,7 +16,6 @@
   You should have received a copy of the GNU General Public License
   along with darktable.  If not, see <http://www.gnu.org/licenses/>.
 ]]
-
 --[[
   DESCRIPTION
     RL_out_sharp.lua - Richardson-Lucy output sharpening using GMic
