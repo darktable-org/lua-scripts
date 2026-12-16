@@ -1,6 +1,6 @@
 --[[AutoGrouper plugin for darktable
 
-  copyright (c) 2019  Kevin Ertel
+  copyright (c) 2019  Kevin Ertel, 2026 Bill Ferguson
   
   darktable is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
@@ -75,72 +75,66 @@ local GUI = {
   collection = {}
 }
 
+local images_by_time = {}
 
-local function InRange(test, low, high) --tests if test value is within range of low and high (inclusive)
-  if test >= low and test <= high then
-    return true
-  else
-    return false
-  end
+local function exif_datetime_to_time_struct(exif_datetime)
+  local time_struct = {}
+
+  local y, m, d, h, mi, se = string.match(exif_datetime, "(%d-)%:(%d-):(%d-) (%d-):(%d-):(%d+)%.?%d?")
+
+  time_struct.year = tonumber(y)
+  time_struct.month = tonumber(m)
+  time_struct.day = tonumber(d)
+  time_struct.hour = tonumber(h)
+  time_struct.min = tonumber(mi)
+  time_struct.sec = tonumber(se)
+
+  return time_struct
 end
 
-local function CompTime(first, second) --compares the timestamps and returns true if first was taken before second
-  first_time = first.exif_datetime_taken
-  if string.match(first_time, '[0-9]') == nil then first_time = '9999:99:99 99:99:99' end
-  first_time = tonumber(string.gsub(first_time, '[^0-9]*',''))
-  second_time = second.exif_datetime_taken
-  if string.match(second_time, '[0-9]') == nil then second_time = '9999:99:99 99:99:99' end
-  second_time = tonumber(string.gsub(second_time, '[^0-9]*',''))
-  return first_time < second_time
-end
-
-local function SeperateTime(str) --seperates the timestamp into individual components for used with OS.time operations
-  local cleaned = string.gsub(str, '[^%d]',':')
-  cleaned = string.gsub(cleaned, '::*',':')  --YYYY:MM:DD:hh:mm:ss
-  local year = string.sub(cleaned,1,4)
-  local month = string.sub(cleaned,6,7)
-  local day = string.sub(cleaned,9,10)
-  local hour = string.sub(cleaned,12,13)
-  local min = string.sub(cleaned,15,16)
-  local sec = string.sub(cleaned,18,19)
-  return {year = year, month = month, day = day, hour = hour, min = min, sec = sec}
-end
-
-local function GetTimeDiff(curr_image, prev_image) --returns the time difference (in sec.) from current image and the previous image
-  local curr_time = SeperateTime(curr_image.exif_datetime_taken)
-  local prev_time = SeperateTime(prev_image.exif_datetime_taken)
-  return os.time(curr_time)-os.time(prev_time)
-end
-
-local function main(on_collection)
-  local images = {}
-  if on_collection then 
-    local col_images = dt.collection
-    for i,image in ipairs(col_images) do --copy images to a standard table, table.sort barfs on type dt_lua_singleton_image_collection
-      table.insert(images,i,image)
+local function group_images(interval)
+  local prev_t = 0
+  local current_leader = nil
+  for k,v in du.spairs(images_by_time) do
+    local t = tonumber(k)
+    table.sort(v, function(first, second) return first.id < second.id end)
+    if (t - prev_t) > interval then
+      current_leader = v[1]
     end
-  else
-    images = dt.gui.selection()
+    for _, image in ipairs(v) do
+      image:group_with(current_leader)
+    end
+    prev_t = t
   end
+  images_by_time = {}
+  if dt.gui.libs.global_toolbox.grouping then
+    dt.gui.libs.global_toolbox.grouping = false
+    dt.control.sleep(50)
+    dt.gui.libs.global_toolbox.grouping = true
+  end
+end
+
+local function sort_images(images)
+  for _, image in ipairs(images) do
+    local it = tostring(os.time(exif_datetime_to_time_struct(image.exif_datetime_taken)))
+    if not images_by_time[it] then
+      images_by_time[it] = {}
+    end
+    table.insert(images_by_time[it], image)
+  end
+end
+
+local function main(images)
+
   dt.preferences.write(MOD, 'active_gap', 'integer', GUI.gap.value)
   if #images < 2 then 
-    dt.print('please select at least 2 images')
+    dt.print(_("please select at least 2 images"))
     return
   end
-  table.sort(images, function(first, second) return CompTime(first,second) end)  --sort images by timestamp
-  
-  for i, image in ipairs(images) do
-    if i == 1 then 
-      prev_image = image
-      image:make_group_leader()
-    elseif string.match(image.exif_datetime_taken, '[%d]') ~= nil then --make sure current image has a timestamp, if so check if it is within the user specified gap value and add to group
-      local curr_image = image
-      if GetTimeDiff(curr_image, prev_image) <= GUI.gap.value then
-        images[i]:group_with(images[i-1].group_leader)
-      end
-      prev_image = curr_image
-    end
-  end
+
+  sort_images(images)
+  group_images(GUI.gap.value)
+
 end
 
 local function install_module()
@@ -175,7 +169,6 @@ end
 
 -- GUI --
 temp = dt.preferences.read(MOD, 'active_gap', 'integer')
-if not InRange(temp, 1, 86400) then temp = 3 end
 GUI.gap = dt.new_widget('slider'){
   label = _('group gap [sec.]'),
   tooltip = _('minimum gap, in seconds, between groups'),
@@ -193,12 +186,12 @@ GUI.gap = dt.new_widget('slider'){
 GUI.selected = dt.new_widget("button"){
   label = _('auto group: selected'),
   tooltip =_('auto group selected images'),
-  clicked_callback = function() main(false) end
+  clicked_callback = function() main(dt.gui.selection()) end
 }
 GUI.collection = dt.new_widget("button"){
   label = _('auto group: collection'),
   tooltip =_('auto group the entire collection'),
-  clicked_callback = function() main(true) end
+  clicked_callback = function() main(dt.collection) end
 }
 
 if dt.gui.current_view().id == "lighttable" then
