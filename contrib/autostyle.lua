@@ -1,4 +1,11 @@
 --[[
+  autostyle - automatically apply a given style based on present exif tags
+
+  Copyright (C) 2015 marco44 <cousinmarc@gmail.com>
+  
+  License: GPLv2
+]]
+--[[
 Autostyle
 Automatically apply a given style when an exif tag is present in the file. This tagged is checked with exiftool, in order to be able to match very exotic tags.
 I wrote this initially to be able to apply a style to compensate for Auto-DR from my Fujifilm camera

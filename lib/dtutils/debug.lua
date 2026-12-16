@@ -48,7 +48,8 @@ M.libdoc = {
   See_Also = [[]],
   Reference = [[]],
   License = log.libdoc.License,
-  Copyright = [[Copyright (c) 2014 Jérémy Rosen
+  Copyright = [[
+  Copyright (c) 2014 Jérémy Rosen
 Copyright (c) 2016 Bill Ferguson
 ]],
   functions = {}

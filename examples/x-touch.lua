@@ -1,6 +1,7 @@
 --[[
     This file is part of darktable,
     copyright (c) 2023 Diederik ter Rahe
+    copyright (c) 2024-2025 Martin Straeten <39386816+MStraeten@users.noreply.github.com>
 
     darktable is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by

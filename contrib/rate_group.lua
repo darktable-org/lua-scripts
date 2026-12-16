@@ -1,4 +1,7 @@
 --[[
+  Copyright (C) 2016 Dom H <dom@hxy.io>
+]]
+--[[
 
   Rate Group:
 

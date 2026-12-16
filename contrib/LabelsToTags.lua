@@ -1,4 +1,11 @@
 --[[
+   Copyright (C) 2018 August Schwerdfeger <august@schwerdfeger.name>
+   Copyright (C) 2018 Tobias Ellinghaus <me@houz.org>
+   Copyright (C) 2019-2021, 2022-2024 Bill Ferguson <wpferguson@gmail.com>
+
+   License: LGPLv2+
+]]
+--[[
    LABELS TO TAGS
    Allows the mass-application of tags using color labels and ratings
    as a guide.

@@ -2,7 +2,8 @@
 
     entry_widget_completion_example.lua - demonstrate entry completion
 
-    Copyright (C) 2026 Julia Engel <Granada75>, Bill Ferguson <wpferguson@gmail.com>.
+    Copyright (C) 2026 Julia Engel <Granada75>
+    Copyright (C) 2026 Bill Ferguson <wpferguson@gmail.com>.
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -35,7 +36,7 @@
     * type in the entry widget and observe the suggested completions
 
     BUGS, COMMENTS, SUGGESTIONS
-    \
+    
     Bill Ferguson <wpferguson@gmail.com>
 
     CHANGES
