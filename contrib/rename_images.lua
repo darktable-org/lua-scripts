@@ -207,7 +207,7 @@ local function do_preview(images)
       else
         -- if no filetype, use the original image's
         local extension = df.get_filetype(image.filename)
-        if df.get_filetype(new_name) ~= extension then
+        if string.lower(df.get_filetype(new_name)) ~= string.lower(extension) then
           new_name = new_name .. "." .. extension
         end
         rename.widgets.preview_label.label = df.get_filename(new_name)
