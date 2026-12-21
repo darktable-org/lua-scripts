@@ -210,7 +210,18 @@ local function do_preview(images)
         if string.lower(df.get_filetype(new_name)) ~= string.lower(extension) then
           new_name = new_name .. "." .. extension
         end
-        rename.widgets.preview_label.label = df.get_filename(new_name)
+        -- if the pattern moves the image to a different folder, preview the
+        -- whole path, otherwise just the new file name
+        local path = string.sub(df.get_path(new_name), 1, -2)
+        if string.len(path) == 0 then
+          path = image.path
+        end
+        local filename = df.get_filename(new_name)
+        if path ~= image.path then
+          rename.widgets.preview_label.label = path .. PS .. filename
+        else
+          rename.widgets.preview_label.label = filename
+        end
       end
     else -- pattern length
       rename.widgets.preview_label.label = _("please enter the new name or pattern")
