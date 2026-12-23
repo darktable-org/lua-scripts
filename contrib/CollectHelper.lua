@@ -73,6 +73,8 @@ script_data.destroy_method = nil -- set to hide for libs since we can't destroy 
 script_data.restart = nil -- how to restart the (lib) script after it's been hidden - i.e. make it visible again
 script_data.show = nil -- only required for libs since the destroy_method only hides them
 
+local MODULE <const> = "CollectHelper"
+
 -- FUNCTION --
 local function CheckSingleImage(selection)
 	if #selection ~= 1 then
@@ -252,6 +254,40 @@ dt.preferences.register("module_CollectHelper", "folder",	-- name
 	_('enable the button that allows you to swap to a collection based on selected image\'s folder location'),	-- tooltip
 	true	-- default
 )
+
+-- events
+
+if not dt.query_event(MODULE .. "_prev", "shortcut") then  -- skip if shortcut already registered
+  dt.register_event(MODULE .. "_prev", "shortcut",
+    function(event, shortcut)
+      PreviousCollection()
+    end, _("collect: previous")
+  )
+end
+
+if not dt.query_event(MODULE .. "_folder", "shortcut") then  -- skip if shortcut already registered
+  dt.register_event(MODULE .. "_folder", "shortcut",
+    function(event, shortcut)
+      CollectOnFolder(_ , false)
+    end, _("collect: folder")
+  )
+end
+
+if not dt.query_event(MODULE .. "_labels", "shortcut") then  -- skip if shortcut already registered
+  dt.register_event(MODULE .. "_labels", "shortcut",
+    function(event, shortcut)
+      CollectOnColors(_ , false)
+    end,  _("collect: color label(s)")
+  )
+end
+
+if not dt.query_event(MODULE .. "_and", "shortcut") then  -- skip if shortcut already registered
+  dt.register_event(MODULE .. "_and", "shortcut",
+    function(event, shortcut)
+      CollectOnAll_AND()
+    end, _("collect: all (AND)")
+  )
+end
 
 script_data.destroy = destroy 
 
