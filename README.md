@@ -63,6 +63,7 @@ hif_group_leader|Yes|LMW|change the group leader in a raw+heif image pair to the
 [image_time](https://docs.darktable.org/lua/stable/lua.scripts.manual/scripts/contrib/image_time)|Yes|LMW|Adjust the EXIF image time
 jpg_group_leader|Yes|LMW|change the group leader for a raw+jpg pair to the jpg image
 [kml_export](https://docs.darktable.org/lua/stable/lua.scripts.manual/scripts/contrib/kml_export)|No|L|Export photos with a KML file for usage in Google Earth
+[livephoto_pair](https://docs.darktable.org/lua/stable/lua.scripts.manual/scripts/contrib/livephoto_pair)|Yes|LMW|Tag Apple Live Photo still/video pairs (same folder and base name) so they can be filtered together
 [LabelsToTags](https://docs.darktable.org/lua/stable/lua.scripts.manual/scripts/contrib/labelstotags)|Yes|LMW|Apply tags based on color labels and ratings
 [OpenInExplorer](https://docs.darktable.org/lua/stable/lua.scripts.manual/scripts/contrib/openinexplorer)|No|LMW|Open the selected images in the system file manager
 [passport_guide](https://docs.darktable.org/lua/stable/lua.scripts.manual/scripts/contrib/passport_guide)|Yes|LMW|Add passport cropping guide to darkroom crop tool
