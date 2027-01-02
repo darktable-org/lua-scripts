@@ -102,6 +102,9 @@ local PS <const> = dt.configuration.running_os == "windows" and "\\" or "/"
 -- command separator
 local CS <const> = dt.configuration.running_os == "windows" and "&" or ";"
 
+-- change directory, on windows /d is needed to switch to another drive
+local CD <const> = dt.configuration.running_os == "windows" and "cd /d " or "cd "
+
 local MODULE <const> = "script_manager"
 
 local MIN_BUTTONS_PER_PAGE <const> = 5
@@ -288,7 +291,7 @@ end
 local function get_repo_status(repo)
   local old_log_level = set_log_level(sm.log_level)
 
-  local p = io.popen("cd " .. repo .. CS .. "git status")
+  local p = io.popen(CD .. df.sanitize_filename(repo) .. " && git status")
 
   if p then
     local data = p:read("*a")
@@ -306,7 +309,7 @@ local function get_current_repo_branch(repo)
 
   local branch = nil
 
-  local p = io.popen("cd " .. repo .. CS .. "git branch --all")
+  local p = io.popen(CD .. df.sanitize_filename(repo) .. " && git branch --all")
 
   if p then
     local data = p:read("*a")
@@ -336,7 +339,7 @@ local function get_repo_branches(repo)
   local old_log_level = set_log_level(sm.log_level)
 
   local branches = {}
-  local p = io.popen("cd " .. repo .. CS .. "git pull --all" .. CS .. "git branch --all")
+  local p = io.popen(CD .. df.sanitize_filename(repo) .. " && (git pull --all" .. CS .. "git branch --all)")
 
   if p then
     local data = p:read("*a")
@@ -376,7 +379,7 @@ local function checkout_repo_branch(repo, branch)
 
   log.msg(log.info, "checkout out branch " .. branch .. " from repository " .. repo)
 
-  os.execute("cd " .. repo .. CS .. "git checkout " .. branch)
+  os.execute(CD .. df.sanitize_filename(repo) .. " && git checkout " .. branch)
 
   restore_log_level(old_log_level)
 end
@@ -804,7 +807,7 @@ local function update_scripts(dir)
     return
   end
 
-  local git_command = "cd " .. dir .. " " .. CS .. " " .. git .. " pull"
+  local git_command = CD .. df.sanitize_filename(dir) .. " && " .. git .. " pull"
   log.msg(log.debug, "update git command is " .. git_command)
 
   if dt.configuration.running_os == "windows" then
@@ -850,10 +853,10 @@ local function scan_repositories()
   local old_log_level = set_log_level(sm.log_level)
 
   local script_count = 0
-  local find_cmd = "find -L " .. LUA_DIR .. " -name \\*.git -print | sort"
+  local find_cmd = "find -L " .. df.sanitize_filename(LUA_DIR) .. " -name \\*.git -print | sort"
 
   if dt.configuration.running_os == "windows" then
-    find_cmd = "dir /b/s /a:d " .. LUA_DIR .. PS .. "*.git 2>nul | sort"
+    find_cmd = "dir /b/s /a:d " .. df.sanitize_filename(LUA_DIR .. PS .. "*.git") .. " 2>nul | sort"
   end
 
   log.msg(log.debug, "find command is " .. find_cmd)
@@ -932,7 +935,7 @@ local function install_scripts()
     return
   end
 
-  local git_command = "cd " .. USER_LUA_DIR .. " " .. CS .. " " .. git .. " clone " .. url .. " " .. folder
+  local git_command = CD .. df.sanitize_filename(USER_LUA_DIR) .. " && " .. git .. " clone " .. url .. " " .. folder
   log.msg(log.debug, "update git command is " .. git_command)
 
   if dt.configuration.running_os == "windows" then
